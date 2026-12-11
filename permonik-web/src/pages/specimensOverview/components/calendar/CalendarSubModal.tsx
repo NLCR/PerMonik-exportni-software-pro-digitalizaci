@@ -1,0 +1,68 @@
+import { t } from 'i18next'
+import { type Dispatch, type SetStateAction } from 'react'
+import ModalContainer from '@/components/ModalContainer'
+import VolumeStatsModalContent from '@/components/VolumeStatsModalContent'
+import { generateVolumeUrlWithParams } from '@/utils/generateVolumeUrlWithParams'
+import { useNavigate, useParams } from 'react-router-dom'
+import { type TSpecimenOverview } from '@/schema/specimen'
+import { useTranslation } from 'react-i18next'
+import DuplicateVolumeButton from '@/components/DuplicateVolumeButton'
+import { useMeQuery } from '@/api/user'
+
+type Props = {
+  subModalData: TSpecimenOverview | null
+  setSubModalData: Dispatch<SetStateAction<TSpecimenOverview | null>>
+}
+
+const CalendarSubModal = ({ setSubModalData, subModalData }: Props) => {
+  const navigate = useNavigate()
+  const { i18n } = useTranslation()
+  const { metaTitleId } = useParams()
+  const { data: me } = useMeQuery()
+
+  return (
+    <ModalContainer
+      autoWidth
+      minWidth="30rem"
+      onClose={() => {
+        setSubModalData(null)
+      }}
+      closeButton={{
+        callback: () => {
+          setSubModalData(null)
+        },
+      }}
+      acceptButton={{
+        callback: () => {
+          if (subModalData?.volumeId) {
+            navigate(
+              generateVolumeUrlWithParams(
+                `/${i18n.resolvedLanguage}/${t('urls.volume_overview')}/${
+                  subModalData.volumeId
+                }`,
+                metaTitleId || '',
+                subModalData.id
+              )
+            )
+          }
+        },
+        text: t('specimens_overview.detailed_volume_overview'),
+      }}
+      opened={!!subModalData}
+      header={`${t('specimens_overview.volume_overview_modal_link')} ${subModalData?.barCode}`}
+    >
+      <VolumeStatsModalContent volumeId={subModalData?.volumeId} />
+      {me?.id && (
+        <DuplicateVolumeButton
+          volumeId={subModalData?.volumeId}
+          metaTitleId={metaTitleId || ''}
+          fullWidth
+          variant="contained"
+          buttonText={t('administration.duplicate_volume')}
+        />
+      )}
+    </ModalContainer>
+  )
+}
+
+export default CalendarSubModal

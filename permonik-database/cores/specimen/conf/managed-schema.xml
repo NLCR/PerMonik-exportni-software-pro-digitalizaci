@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+ Licensed to the Apache Software Foundation (ASF) under one or more
+ contributor license agreements.  See the NOTICE file distributed with
+ this work for additional information regarding copyright ownership.
+ The ASF licenses this file to You under the Apache License, Version 2.0
+ (the "License"); you may not use this file except in compliance with
+ the License.  You may obtain a copy of the License at
+
+     http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+-->
+
+<schema name="default-config" version="1.7">
+    <!-- attribute "name" is the name of this schema and is only used for display purposes.
+       version="x.y" is Solr's version number for the schema syntax and
+       semantics.  It should not normally be changed by applications.
+
+       1.0: multiValued attribute did not exist, all fields are multiValued
+            by nature
+       1.1: multiValued attribute introduced, false by default
+       1.2: omitTermFreqAndPositions attribute introduced, true by default
+            except for text fields.
+       1.3: removed optional field compress feature
+       1.4: autoGeneratePhraseQueries attribute introduced to drive QueryParser
+            behavior when a single string produces multiple tokens.  Defaults
+            to off for version >= 1.4
+       1.5: omitNorms defaults to true for primitive field types
+            (int, float, boolean, string...)
+       1.6: useDocValuesAsStored defaults to true.
+       1.7: docValues defaults to true, uninvertible defaults to false.
+    -->
+
+    <field name="id" type="uuid" indexed="true" stored="true" required="true" multiValued="false"/>
+
+    <field name="metatitle_id" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="metatitle_name" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="metatitle_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="metatitle_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="metatitle_name" dest="metatitle_search"/>
+    <copyField source="metatitle_name" dest="metatitle_sort"/>
+
+    <field name="volume_id" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="bar_code" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="num_exists" type="boolean" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="num_missing" type="boolean" indexed="true" stored="true" required="true" multiValued="false"/>
+
+    <field name="owner_id" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="owner_name" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="owner_name_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="owner_name_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="owner_name" dest="owner_name_search"/>
+    <copyField source="owner_name" dest="owner_name_sort"/>
+    <field name="owner_shorthand" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="owner_shorthand_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="owner_shorthand_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="owner_shorthand" dest="owner_shorthand_search"/>
+    <copyField source="owner_shorthand" dest="owner_shorthand_sort"/>
+    <field name="owner_sigla" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="owner_sigla_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="owner_sigla_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="owner_sigla" dest="owner_sigla_search"/>
+    <copyField source="owner_sigla" dest="owner_sigla_sort"/>
+
+    <!-- NOTE: "damage_types, damaged_pages and missing_pages" fields must have required="false", otherwise solr doesn't accept an empty array -->
+    <field name="damage_types" type="string" indexed="true" stored="true" required="false" multiValued="true"/>
+    <field name="damaged_pages" type="pint" indexed="true" stored="true" required="false" multiValued="true"/>
+    <field name="missing_pages" type="pint" indexed="true" stored="true" required="false" multiValued="true"/>
+
+    <field name="note" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="note_search" type="text_cz" indexed="true" stored="false"/>
+    <copyField source="note" dest="note_search"/>
+
+    <field name="name" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="name_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="name_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="name" dest="name_search"/>
+    <copyField source="name" dest="name_sort"/>
+
+    <field name="subname" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="subname_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="subname_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="subname" dest="subname_search"/>
+    <copyField source="subname" dest="subname_sort"/>
+
+    <field name="edition_id" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="edition_name_cs" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="edition_name_cs_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="edition_name_cs_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="edition_name_cs" dest="edition_name_cs_search"/>
+    <copyField source="edition_name_cs" dest="edition_name_cs_sort"/>
+    <field name="edition_name_sk" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="edition_name_sk_search" type="text_sk" indexed="true" stored="false"/>
+    <field name="edition_name_sk_sort" type="icu_sk_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="edition_name_sk" dest="edition_name_sk_search"/>
+    <copyField source="edition_name_sk" dest="edition_name_sk_sort"/>
+    <field name="edition_name_en" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="edition_name_en_search" type="text_en" indexed="true" stored="false"/>
+    <field name="edition_name_en_sort" type="icu_en_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="edition_name_en" dest="edition_name_en_search"/>
+    <copyField source="edition_name_en" dest="edition_name_en_sort"/>
+
+    <field name="mutation_id" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="mutation_name_cs" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="mutation_name_cs_search" type="text_cz" indexed="true" stored="false"/>
+    <field name="mutation_name_cs_sort" type="icu_cs_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="mutation_name_cs" dest="mutation_name_cs_search"/>
+    <copyField source="mutation_name_cs" dest="mutation_name_cs_sort"/>
+    <field name="mutation_name_sk" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="mutation_name_sk_search" type="text_sk" indexed="true" stored="false"/>
+    <field name="mutation_name_sk_sort" type="icu_sk_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="mutation_name_sk" dest="mutation_name_sk_search"/>
+    <copyField source="mutation_name_sk" dest="mutation_name_sk_sort"/>
+    <field name="mutation_name_en" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="mutation_name_en_search" type="text_en" indexed="true" stored="false"/>
+    <field name="mutation_name_en_sort" type="icu_en_sort" indexed="false" stored="false" docValues="true" useDocValuesAsStored="false"/>
+    <copyField source="mutation_name_en" dest="mutation_name_en_search"/>
+    <copyField source="mutation_name_en" dest="mutation_name_en_sort"/>
+
+    <field name="mutation_mark" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="mutation_mark_type" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="mutation_mark_description" type="string" indexed="true" stored="true" required="false"
+           multiValued="false"/>
+    <field name="publication_date" type="pdate" indexed="true" stored="true" required="true" multiValued="false"/>
+    <!-- NOTE: here we choose number or attachment_number, that's why these fields are optional; a string type is used, because number can be 1-2, 1a, 1, etc. -->
+    <field name="number" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="attachment_number" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="number_sort_key" type="string" indexed="false" stored="false" docValues="true" useDocValuesAsStored="true" required="false" multiValued="false"/>
+    <field name="pages_count" type="pint" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="is_attachment" type="boolean" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="created" type="pdate" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="created_by" type="string" indexed="true" stored="true" required="true" multiValued="false"/>
+    <field name="updated" type="pdate" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="updated_by" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="deleted" type="pdate" indexed="true" stored="true" required="false" multiValued="false"/>
+    <field name="deleted_by" type="string" indexed="true" stored="true" required="false" multiValued="false"/>
+
+    <field name="_version_" type="plong" indexed="false" stored="false"/>
+
+    <uniqueKey>id</uniqueKey>
+
+    <fieldType name="uuid" class="solr.UUIDField" indexed="true" stored="true"/>
+
+    <fieldType name="string" class="solr.StrField" sortMissingLast="true"/>
+
+    <fieldType name="icu_cs_sort" class="solr.ICUCollationField" locale="cs"/>
+    <fieldType name="icu_sk_sort" class="solr.ICUCollationField" locale="sk"/>
+    <fieldType name="icu_en_sort" class="solr.ICUCollationField" locale="en"/>
+
+    <fieldType name="boolean" class="solr.BoolField" sortMissingLast="true"/>
+
+    <fieldType name="pint" class="solr.IntPointField"/>
+    <fieldType name="plong" class="solr.LongPointField"/>
+
+    <fieldType name="pdate" class="solr.DatePointField"/>
+
+    <fieldType name="text_en" class="solr.TextField" positionIncrementGap="100">
+        <analyzer type="index">
+            <tokenizer name="standard"/>
+            <filter name="stop" ignoreCase="true" words="lang/stopwords_en.txt"/>
+            <filter name="lowercase"/>
+            <filter name="englishPossessive"/>
+            <filter name="keywordMarker" protected="protwords.txt"/>
+            <filter name="porterStem"/>
+        </analyzer>
+        <analyzer type="query">
+            <tokenizer name="standard"/>
+            <filter name="synonymGraph" synonyms="synonyms.txt" ignoreCase="true" expand="true"/>
+            <filter name="stop" ignoreCase="true" words="lang/stopwords_en.txt"/>
+            <filter name="lowercase"/>
+            <filter name="englishPossessive"/>
+            <filter name="keywordMarker" protected="protwords.txt"/>
+            <filter name="porterStem"/>
+        </analyzer>
+    </fieldType>
+
+    <fieldType name="text_cz" class="solr.TextField" positionIncrementGap="100">
+        <analyzer>
+            <tokenizer name="standard"/>
+            <filter name="lowercase"/>
+            <filter name="stop" ignoreCase="true" words="lang/stopwords_cz.txt"/>
+            <filter name="czechStem"/>
+        </analyzer>
+    </fieldType>
+
+    <fieldType name="text_sk" class="solr.TextField" positionIncrementGap="100">
+        <analyzer>
+            <tokenizer name="standard"/>
+            <filter name="lowercase"/>
+            <filter name="stop" ignoreCase="true" words="lang/stopwords_sk.txt"/>
+            <filter name="czechStem"/>
+        </analyzer>
+    </fieldType>
+
+</schema>
